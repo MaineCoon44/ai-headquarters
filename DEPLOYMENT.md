@@ -1,46 +1,45 @@
-import React from 'react'
+# Deployment Guide — AI Headquarters
 
-const items = [
-  { title: 'NEC 2023 — Article 210', category: 'Code Reference', added: '2026-06-24' },
-  { title: 'NEC 2023 — Article 230', category: 'Code Reference', added: '2026-06-24' },
-  { title: 'OSHA 29 CFR 1926 — Construction Standards', category: 'Safety', added: '2026-06-20' },
-  { title: 'Foreman\'s Toolbox Brand Guide', category: 'Brand', added: '2026-06-14' },
-  { title: 'Daily Operations Feature Spec v1', category: 'Product', added: '2026-06-13' },
-  { title: 'AI Code Assistant Disclosure PDF', category: 'Compliance', added: '2026-06-14' },
-  { title: 'IBEW Labor Terminology Reference', category: 'Industry', added: '2026-06-12' },
-  { title: 'SiteForge GF Rollup Requirements', category: 'Product', added: '2026-05-26' },
-]
+## DigitalOcean App Platform (Static Site)
 
-const categoryColors = {
-  'Code Reference': 'text-blue-400 border-blue-400/20 bg-blue-400/10',
-  'Safety': 'text-red-400 border-red-400/20 bg-red-400/10',
-  'Brand': 'text-[#c9921a] border-[#c9921a]/20 bg-[#c9921a]/10',
-  'Product': 'text-purple-400 border-purple-400/20 bg-purple-400/10',
-  'Compliance': 'text-yellow-400 border-yellow-400/20 bg-yellow-400/10',
-  'Industry': 'text-emerald-400 border-emerald-400/20 bg-emerald-400/10',
-}
+### Prerequisites
+- DigitalOcean account
+- GitHub repository: `https://github.com/MaineCoon44/ai-headquarters`
+- This project committed to the `main` branch
 
-export default function Knowledge() {
-  return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="text-white text-xl font-semibold">Knowledge Base</h2>
-        <p className="text-slate-500 text-sm mt-1">Indexed documents available to AI agents</p>
-      </div>
+### Steps
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {items.map((item, i) => (
-          <div key={i} className="bg-[#1a2744] border border-white/10 rounded-xl p-4 flex items-start justify-between gap-4">
-            <div>
-              <p className="text-slate-200 text-sm font-medium">{item.title}</p>
-              <p className="text-slate-500 text-xs mt-1">{item.added}</p>
-            </div>
-            <span className={`text-xs px-2 py-0.5 rounded-full border shrink-0 ${categoryColors[item.category]}`}>
-              {item.category}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
+1. **Push to GitHub**
+   ```bash
+   git init
+   git add .
+   git commit -m "Initial commit — AI Headquarters V1"
+   git remote add origin https://github.com/MaineCoon44/ai-headquarters.git
+   git push -u origin main
+   ```
+
+2. **Create DigitalOcean App**
+   - Go to [cloud.digitalocean.com/apps](https://cloud.digitalocean.com/apps)
+   - Click **Create App**
+   - Select **GitHub** as source
+   - Choose `MaineCoon44/ai-headquarters` → branch `main`
+
+3. **Configure Build Settings**
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+   - **Node Version:** 18 or 20
+
+4. **Deploy**
+   - Click **Next** through environment variables (none required)
+   - Select the **Starter** plan ($5/mo static site)
+   - Click **Create Resources**
+
+5. **Custom Domain (optional)**
+   - In App settings → Domains → Add domain
+   - Add CNAME record in your DNS provider pointing to the DO app URL
+
+### Auto-Deploy
+Every push to `main` will automatically trigger a new deployment.
+
+## Environment Variables
+None required for V1. All data is static/hardcoded in the component files.
